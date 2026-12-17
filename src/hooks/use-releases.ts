@@ -2,8 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchReleases, type PackageReleases } from '../services/npm-api';
 import { readStorage, writeStorage } from '../utils/storage';
 
-const CACHE_KEY = 'pkg-dash-releases-v2';
+const CACHE_KEY = 'pkg-dash-releases-v3';
 const REFRESH_AFTER_MS = 10 * 60 * 1000;
+
+const readCache = () =>
+  readStorage<Record<string, PackageReleases>>(CACHE_KEY, {});
 
 /**
  * Loads releases of the given packages. Results from the previous visit are
@@ -11,9 +14,8 @@ const REFRESH_AFTER_MS = 10 * 60 * 1000;
  * user comes back to the tab after a while.
  */
 export function useReleases(packages: string[]) {
-  const [releases, setReleases] = useState<Record<string, PackageReleases>>(
-    () => readStorage(CACHE_KEY, {}),
-  );
+  const [releases, setReleases] =
+    useState<Record<string, PackageReleases>>(readCache);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const requestedAt = useRef(new Map<string, number>());
 
@@ -21,7 +23,7 @@ export function useReleases(packages: string[]) {
     requestedAt.current.set(name, Date.now());
     setErrors(({ [name]: _, ...rest }) => rest);
     try {
-      const result = await fetchReleases(name);
+      const result = await fetchReleases(name, readCache()[name]);
       setReleases((prev) => ({ ...prev, [name]: result }));
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown error';
