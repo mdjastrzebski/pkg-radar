@@ -6,15 +6,13 @@ export default function App() {
   const { packages, addPackage, removePackage } = usePinnedPackages();
 
   return (
-    <div className="grain min-h-screen py-4 px-5 sm:py-10 sm:px-8 w-full">
+    <div className="grain min-h-screen pt-3 pb-4 px-5 sm:pt-5 sm:pb-10 sm:px-8 w-full">
       <div className="max-w-[100rem] mx-auto w-full">
-        <header className="mb-8 sm:mb-10 animate-fade-in">
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl tracking-tight mb-2 sm:mb-3 text-text-primary leading-[1.05]">
-            pkg
-            <br />
-            <span className="text-accent">radar</span>
+        <header className="mb-6 sm:mb-8 animate-fade-in">
+          <h1 className="font-display text-3xl sm:text-4xl tracking-tight mb-1 text-text-primary leading-tight">
+            pkg <span className="text-accent">radar</span>
           </h1>
-          <p className="text-base sm:text-lg max-w-md text-text-secondary leading-relaxed">
+          <p className="text-base text-text-secondary">
             Latest versions of your favorite packages.
           </p>
         </header>

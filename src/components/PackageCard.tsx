@@ -41,13 +41,13 @@ export function PackageCard({
 
   return (
     <div
-      className={`card-glow ${CARD_STYLES[freshness]} rounded-2xl p-5 transition-all duration-400 animate-fade-slide-in bg-bg-card border hover:bg-bg-card-hover`}
+      className={`group card-glow ${CARD_STYLES[freshness]} rounded-2xl p-5 transition-all duration-400 animate-fade-slide-in bg-bg-card border hover:bg-bg-card-hover`}
       style={{ animationDelay: `${index * 0.06}s` }}
     >
       <button
         type="button"
         onClick={onRemove}
-        className="absolute top-4.5 right-4 p-1 cursor-pointer rounded-md transition-all duration-200 text-text-tertiary hover:text-red-400 hover:drop-shadow-[0_0_4px_rgba(248,113,113,0.4)]"
+        className="absolute z-10 top-2 right-1.5 p-3.5 cursor-pointer rounded-md transition-all duration-200 text-text-tertiary hover:text-red-400 hover:drop-shadow-[0_0_4px_rgba(248,113,113,0.4)]"
         aria-label={`Remove ${name}`}
       >
         <CloseIcon className="w-4 h-4" />
@@ -57,9 +57,9 @@ export function PackageCard({
         href={`https://www.npmjs.com/package/${name}?activeTab=versions`}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-semibold tracking-tight block mb-3 mr-6 truncate transition-colors duration-200 text-text-primary hover:text-accent leading-7"
+        className="font-semibold tracking-tight block mb-3 mr-7 truncate transition-colors duration-200 text-text-primary group-hover:text-accent leading-7 outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-accent"
         style={{ fontSize: fitFontSize(name, 1.375, 20) }}
-        title={name}
+        title={describe(name, releases)}
       >
         {name}
       </a>
@@ -75,7 +75,7 @@ export function PackageCard({
           <button
             type="button"
             onClick={onRetry}
-            className="px-3 py-1.5 text-sm rounded-lg font-medium transition-all duration-200 cursor-pointer bg-bg-secondary border border-border-subtle text-text-secondary hover:border-border-accent hover:text-accent"
+            className="relative z-10 px-3 py-1.5 text-sm rounded-lg font-medium transition-all duration-200 cursor-pointer bg-bg-secondary border border-border-subtle text-text-secondary hover:border-border-accent hover:text-accent"
           >
             Retry
           </button>
@@ -83,6 +83,17 @@ export function PackageCard({
       )}
     </div>
   );
+}
+
+/** Full text for the tooltip, as long versions are cut off on the card. */
+function describe(name: string, releases?: PackageReleases): string {
+  if (!releases) return name;
+  return [
+    `${name} ${releases.latest.version}`,
+    ...releases.prereleases.map(
+      ({ tag, version, date }) => `${tag}: ${version} (${formatDate(date)})`,
+    ),
+  ].join('\n');
 }
 
 function Releases({
@@ -97,7 +108,6 @@ function Releases({
       <p
         className={`font-medium font-numeric truncate leading-11 ${VERSION_STYLES[freshness]}`}
         style={{ fontSize: fitFontSize(latest.version, 2.625, 9) }}
-        title={latest.version}
       >
         {latest.version}
       </p>
@@ -119,17 +129,10 @@ function Releases({
           {prereleases.map(({ tag, version, date }) => (
             <li key={tag} className="flex items-baseline gap-2">
               <span className="tracking-[0.05em] uppercase">{tag}</span>
-              <span
-                className="font-numeric truncate text-text-primary"
-                title={version}
-              >
+              <span className="font-numeric truncate text-text-primary">
                 {version}
               </span>
-              <time
-                className="ml-auto whitespace-nowrap"
-                dateTime={date}
-                title={formatDate(date)}
-              >
+              <time className="ml-auto whitespace-nowrap" dateTime={date}>
                 {formatAge(date, 'narrow')}
               </time>
             </li>
