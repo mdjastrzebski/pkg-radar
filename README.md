@@ -12,11 +12,11 @@ Pin the packages that you follow, and open the page to see what is new. There is
 
 The newest releases come first, and the color shows how recent they are:
 
-| Latest release         | Card                               |
-| ---------------------- | ---------------------------------- |
-| Less than 24 hours ago | Bright green, with a **New** badge |
-| In the last 7 days     | Soft green                         |
-| Older                  | Grey                               |
+| Latest release     | Card                               |
+| ------------------ | ---------------------------------- |
+| Today or yesterday | Bright green, with a **New** badge |
+| In the last 7 days | Soft green                         |
+| Older              | Grey                               |
 
 A card also shows up to two upcoming versions, such as a release candidate or a canary build. They appear only when they are ahead of the latest version. Click a card to open the package on npm.
 

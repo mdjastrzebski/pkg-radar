@@ -1,5 +1,4 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
-const NEW_DAYS = 1;
 const FRESH_DAYS = 7;
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -19,9 +18,15 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
 
 export type Freshness = 'new' | 'fresh' | 'old';
 
+/** A release is new if it came out today or yesterday in the local time zone. */
 export function getFreshness(date: string): Freshness {
-  const days = (Date.now() - Date.parse(date)) / DAY_MS;
-  if (days < NEW_DAYS) return 'new';
+  const released = Date.parse(date);
+  const startOfYesterday = new Date();
+  startOfYesterday.setHours(0, 0, 0, 0);
+  startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+  if (released >= startOfYesterday.getTime()) return 'new';
+
+  const days = (Date.now() - released) / DAY_MS;
   return days <= FRESH_DAYS ? 'fresh' : 'old';
 }
 
