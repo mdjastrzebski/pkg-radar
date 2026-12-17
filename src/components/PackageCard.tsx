@@ -1,6 +1,24 @@
 import type { PackageReleases } from '../services/npm-api';
-import { fitFontSize, formatAge, formatDate, isFresh } from '../utils/format';
+import {
+  type Freshness,
+  fitFontSize,
+  formatAge,
+  formatDate,
+  getFreshness,
+} from '../utils/format';
 import { CloseIcon } from './icons/CloseIcon';
+
+const CARD_STYLES: Record<Freshness, string> = {
+  new: 'card-glow-new border-accent',
+  fresh: 'border-accent/20 hover:border-border-accent',
+  old: 'border-border-subtle hover:border-border-medium',
+};
+
+const VERSION_STYLES: Record<Freshness, string> = {
+  new: 'text-accent',
+  fresh: 'text-accent/70',
+  old: 'text-text-secondary',
+};
 
 interface PackageCardProps {
   name: string;
@@ -19,11 +37,11 @@ export function PackageCard({
   onRemove,
   onRetry,
 }: PackageCardProps) {
-  const fresh = releases !== undefined && isFresh(releases.latest.date);
+  const freshness = releases ? getFreshness(releases.latest.date) : 'old';
 
   return (
     <div
-      className={`card-glow ${fresh ? 'card-glow-fresh border-border-accent' : 'border-border-subtle hover:border-border-medium'} rounded-2xl p-5 transition-all duration-400 animate-fade-slide-in bg-bg-card border hover:bg-bg-card-hover`}
+      className={`card-glow ${CARD_STYLES[freshness]} rounded-2xl p-5 transition-all duration-400 animate-fade-slide-in bg-bg-card border hover:bg-bg-card-hover`}
       style={{ animationDelay: `${index * 0.06}s` }}
     >
       <button
@@ -46,7 +64,7 @@ export function PackageCard({
         {name}
       </a>
 
-      {releases && <Releases releases={releases} fresh={fresh} />}
+      {releases && <Releases releases={releases} freshness={freshness} />}
       {!releases && !error && <Skeleton />}
 
       {error && (
@@ -69,26 +87,31 @@ export function PackageCard({
 
 function Releases({
   releases: { latest, prereleases },
-  fresh,
+  freshness,
 }: {
   releases: PackageReleases;
-  fresh: boolean;
+  freshness: Freshness;
 }) {
   return (
     <>
       <p
-        className={`font-medium font-numeric truncate leading-11 ${fresh ? 'text-accent' : 'text-text-secondary'}`}
+        className={`font-medium font-numeric truncate leading-11 ${VERSION_STYLES[freshness]}`}
         style={{ fontSize: fitFontSize(latest.version, 2.625, 9) }}
         title={latest.version}
       >
         {latest.version}
       </p>
       <p className="mt-1 text-sm text-text-secondary">
-        <span className={fresh ? 'text-text-primary' : ''}>
+        <span className={freshness === 'new' ? 'text-text-primary' : ''}>
           {formatAge(latest.date)}
         </span>
         {' · '}
         <time dateTime={latest.date}>{formatDate(latest.date)}</time>
+        {freshness === 'new' && (
+          <span className="ml-2 px-2 py-0.5 rounded-full bg-accent text-bg-primary text-xs font-semibold tracking-[0.05em] uppercase">
+            New
+          </span>
+        )}
       </p>
 
       {prereleases.length > 0 && (

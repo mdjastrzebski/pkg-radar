@@ -168,12 +168,17 @@ button {
   opacity: 1;
 }
 
-.card-glow-fresh {
-  box-shadow: 0 0 24px var(--color-accent-glow);
+.card-glow-new {
+  box-shadow: 0 0 32px rgba(99, 234, 190, 0.25);
 }
 
-.card-glow-fresh::before {
+.card-glow-new::before {
   opacity: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 234, 190, 0.3) 0%,
+    rgba(99, 234, 190, 0.06) 100%
+  );
 }
 
 .animate-shimmer {

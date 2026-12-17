@@ -2,7 +2,7 @@
 
 A dashboard of your pinned npm packages: the latest version of each and when it was released.
 
-- Newest releases come first. Releases from the last 7 days are highlighted.
+- Newest releases come first. Releases from the last 7 days are highlighted, and those from the last 24 hours stand out the most.
 - If prereleases (rc, beta, next, ...) are ahead of `latest`, the card shows up to two, one per upcoming major.minor version.
 - Pinned packages are stored in the browser's localStorage. There is no backend; data comes from the public npm registry.
 - Data refreshes on load, and when you return to the tab after 10 minutes or more.
