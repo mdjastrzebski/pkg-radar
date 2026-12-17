@@ -56,7 +56,7 @@ Then open http://localhost:5173.
 
 The app uses React, Vite, Tailwind CSS, TypeScript, and Biome. The npm requests are in [`src/services/npm-api.ts`](src/services/npm-api.ts).
 
-To publish the site to Cloudflare Pages:
+Every push to `main` publishes the site to Cloudflare Pages. To publish it by hand:
 
 ```bash
 bun run build
